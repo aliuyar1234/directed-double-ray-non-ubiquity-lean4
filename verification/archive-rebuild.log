@@ -1,0 +1,89 @@
+Archive SHA-256 8943e57b30cbeb5d2b8786a6ff57f1d85e0832663760d80db05627ef6ee557b6
+All 38 manifest entries matched. The ZIP also includes SHA256SUMS.
+
+Lean (version 4.34.0, arm64-apple-darwin24.6.0, commit 293d5d0c0c3f3dded4688b3ccd6a33939ac5102b, Release)
+Lake version 5.0.0-src+293d5d0 (Lean version 4.34.0)
+Checking project sources, options and dependencies
+22 Lean sources checked
+Cleaning Lake build outputs
+Checking the interface in isolation
+Checking combined source before creating any project build products
+Combined all 22 project sources. Sole import is Std.
+'directedDoubleRayCounterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'notUbiquitous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'oneEndedObstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building all targets
+✔ [2/26] Built Interface (816ms)
+✔ [4/26] Built Cylinder.Walk (1.4s)
+✔ [5/26] Built Cylinder.Grid (1.5s)
+✔ [6/26] Built Cylinder.Lines (1.6s)
+✔ [7/26] Built Cylinder.Crossing (1.5s)
+✔ [8/26] Built Cylinder.Local (1.4s)
+✔ [9/26] Built Cylinder.Graph (1.3s)
+✔ [10/26] Built Cylinder.Rays (1.0s)
+✔ [11/26] Built Cylinder.Rails (1.1s)
+✔ [12/26] Built Cylinder.Jumps (1.3s)
+✔ [13/26] Built Cylinder.Turns (1.4s)
+✔ [14/26] Built Cylinder.Boundary (1.3s)
+✔ [15/26] Built Cylinder.Segments (1.3s)
+✔ [16/26] Built Cylinder.Barrier (1.4s)
+✔ [17/26] Built Cylinder.Connections (1.4s)
+✔ [18/26] Built Cylinder.Packs (1.5s)
+✔ [19/26] Built Cylinder.Obstruction (1.4s)
+✔ [20/26] Built Cylinder.Ends (1.4s)
+✔ [21/26] Built Cylinder.Countable (1.4s)
+✔ [22/26] Built Cylinder.Mixed (838ms)
+✔ [23/26] Built Cylinder (824ms)
+ℹ [25/26] Built Main (805ms)
+info: Main.lean:18:0: 'directedDoubleRayCounterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Main.lean:58:0: 'notUbiquitous' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Main.lean:67:0: 'oneEndedObstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (26 jobs).
+Checking theorem axioms
+'directedDoubleRayCounterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'notUbiquitous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'oneEndedObstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying Interface with leanchecker
+Replaying Cylinder with leanchecker
+Replaying Main with leanchecker
+Replaying Main with leanchecker --fresh
+All requested Lean checks passed.
+
+Tectonic 0.16.9
+note: using only cached resource files
+note: Running TeX ...
+note: Rerunning TeX because "PAPER.out" changed ...
+note: Running xdvipdfmx ...
+note: Writing `tmp/pdfs/PAPER.log` (23.2880859375 KiB)
+note: Writing `tmp/pdfs/PAPER.pdf` (117.2138671875 KiB)
+note: Skipped writing 2 intermediate files (use --keep-intermediates to keep them)
+No warnings, unresolved references or box diagnostics.
+checking tmp/pdfs/PAPER.pdf
+PDF Version: 1.5
+File is not encrypted
+File is not linearized
+No syntax or stream encoding errors found; the file may still contain
+errors that qpdf cannot detect
+Title:           Non-ubiquity of the consistently oriented double ray
+Subject:         Infinite digraphs, disjoint paths and directed ends
+Creator:         LaTeX with hyperref
+Producer:        xdvipdfmx (0.1)
+CreationDate:    Thu Dec 17 00:00:00 2026 UTC
+Custom Metadata: no
+Metadata Stream: no
+Tagged:          no
+UserProperties:  no
+Suspects:        no
+Form:            none
+JavaScript:      no
+Pages:           8
+Encrypted:       no
+Page size:       595.28 x 841.89 pts (A4)
+Page rot:        0
+File size:       120027 bytes
+Optimized:       no
+PDF version:     1.5
+Paper checks passed.
+
+Original and rebuilt PDFs match byte for byte.
+PDF SHA-256 2facccae66f77e97a8ecd99951f37b4c1b35f5c7f8ebab8794d6b4e350ce611a

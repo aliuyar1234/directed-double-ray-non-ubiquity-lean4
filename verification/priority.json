@@ -1,0 +1,578 @@
+{
+  "date": "2026-12-17",
+  "scope": "Prior-art and attribution checks on directed double-ray ubiquity. Returned records are search windows and are not guarantees of completeness.",
+  "primary_pdfs": [
+    {
+      "url": "https://arxiv.org/pdf/2210.06952",
+      "sha256": "e0fc71b7c010d9904d689df35b21d1dcae0aeeed2e32bc3237d9f049f19cf5b4"
+    },
+    {
+      "url": "https://arxiv.org/pdf/2310.09857",
+      "sha256": "2116fe310dc0092f055e9d5b06da4e434ba0490b0324b4f625764861804b7cd3"
+    },
+    {
+      "url": "https://arxiv.org/pdf/2412.01514",
+      "sha256": "26bce1d96131cf3eda489af877f19dfa48601f464a62deaf3f5445d3b84b07f9"
+    },
+    {
+      "url": "https://arxiv.org/pdf/2602.22912",
+      "sha256": "1d97da1de325ab87aef563ccf5a3a3c80f6f0fe3b1c7bb188911fc142682a1d2"
+    }
+  ],
+  "public_queries": [
+    {
+      "url": "https://web.archive.org/web/20260308040656id_/https://arxiv.org/abs/2602.22912",
+      "status": 200,
+      "utc": "2026-12-17T09:40:04.677260+00:00",
+      "response_sha256": "e4dcf1711bcb47c3310dda13025802b2178bb8367e56d3dc211a3b3ed5904e6c"
+    },
+    {
+      "url": "https://web.archive.org/web/20261215133922id_/https://www.erdosproblems.com/",
+      "status": 200,
+      "utc": "2026-12-17T09:40:06.696353+00:00",
+      "response_sha256": "a79a1f92bb453fbd5ac81b419d503e95b63be9dcbe709be1406671d57a93159d"
+    },
+    {
+      "url": "https://web.archive.org/web/20250512133426id_/https://arxiv.org/abs/2310.09857",
+      "status": 200,
+      "utc": "2026-12-17T09:40:46.622249+00:00",
+      "response_sha256": "17981f4afbde56264ab735c91914716dd12a568b28d24f025b7ae338a525e659"
+    },
+    {
+      "url": "https://web.archive.org/web/20261212184637id_/https://lefttosolve.com/p/arxiv-2310.09857",
+      "status": 200,
+      "utc": "2026-12-17T09:41:17.178180+00:00",
+      "response_sha256": "15e2607e15adbbcd90cd80304d2184c3c297c86a05fbb655ed2759d69545ce57"
+    },
+    {
+      "url": "https://export.arxiv.org/api/query?search_query=cat%3Amath.CO%20AND%20%28ti%3Aubiquity%20OR%20ti%3Aubiquitous%20OR%20ti%3A%22double%20ray%22%20OR%20ti%3A%22infinite%20digraphs%22%20OR%20ti%3A%22double%20rays%22%29%20AND%20submittedDate%3A%5B202401010000%20TO%20202612172359%5D&sortBy=submittedDate&sortOrder=descending&max_results=100",
+      "status": 200,
+      "utc": "2026-12-17T09:41:17.178704+00:00",
+      "response_sha256": "cf9624e60ac4f47d36ce303e26369552c1c7f42ad43881102e55a5e35a86a658",
+      "records_returned": [
+        "2602.22912v1",
+        "2508.04077v1",
+        "2406.04877v3"
+      ]
+    },
+    {
+      "url": "https://export.arxiv.org/api/query?search_query=all%3A%22double%20ray%22%20AND%20all%3Aubiquity&sortBy=submittedDate&sortOrder=descending&max_results=30",
+      "status": 200,
+      "utc": "2026-12-17T09:39:14.378336+00:00",
+      "response_sha256": "e92a639002f6fd5e9884aa4787de2791554904d6e97fb543dea21c1ffc41f691",
+      "records_returned": [
+        "2602.22912v1",
+        "2310.09857v2"
+      ]
+    },
+    {
+      "url": "https://export.arxiv.org/api/query?search_query=%28all%3A%22double%20rays%22%20OR%20all%3A%22double%20ray%22%20OR%20all%3A%22anti-rays%22%29%20AND%20%28all%3Adigraph%20OR%20all%3Aoriented%20OR%20all%3Aubiquitous%20OR%20all%3Aubiquity%29%20AND%20submittedDate%3A%5B202401010000%20TO%20202612172359%5D&sortBy=submittedDate&sortOrder=descending&max_results=100",
+      "status": 200,
+      "utc": "2026-12-17T09:40:03.242506+00:00",
+      "response_sha256": "77702a9fd4b80e033f5333ff123685b85c46e53214aaa6174626b3d98b80519b",
+      "records_returned": [
+        "2602.22912v1",
+        "2403.06127v1"
+      ]
+    },
+    {
+      "url": "https://export.arxiv.org/api/query?search_query=%28ti%3Aubiquity%20OR%20ti%3Aubiquitous%29%20AND%20%28all%3Arays%20OR%20all%3Adigraphs%20OR%20all%3A%22double%20ray%22%29&sortBy=submittedDate&sortOrder=descending&max_results=50",
+      "status": 200,
+      "utc": "2026-12-17T09:40:47.572278+00:00",
+      "response_sha256": "4862a7086dc649c59258670fd50fc73d9a3143ded72f39cf48f55b54733a6a07",
+      "records_returned": [
+        "2612.16922v1",
+        "2610.38419v1",
+        "2603.29713v1",
+        "2602.22912v1",
+        "2602.12282v1",
+        "2507.05215v1",
+        "2312.00124v1",
+        "2310.09857v2",
+        "2210.06952v3",
+        "2203.06161v1",
+        "2203.04322v1",
+        "2109.13955v3",
+        "2109.04388v1",
+        "2104.05181v2",
+        "2008.02175v1",
+        "2001.05541v1",
+        "1912.01012v3",
+        "1908.03552v1",
+        "1904.05935v2",
+        "1902.09164v1",
+        "1812.01766v2",
+        "1801.10166v2",
+        "1509.04871v2",
+        "1403.7902v2",
+        "1401.5490v3",
+        "1312.1347v1",
+        "1212.1486v1",
+        "1212.0980v2",
+        "1209.5101v1",
+        "1202.5877v1",
+        "1201.4172v1",
+        "0909.4738v1",
+        "0810.3974v1",
+        "0606184v2",
+        "0504450v1",
+        "0203285v1",
+        "0107510v1",
+        "0105128v1"
+      ]
+    },
+    {
+      "url": "https://export.arxiv.org/api/query?search_query=%28all%3A%22directed%20double%20ray%22%20OR%20all%3A%22oriented%20double%20ray%22%20OR%20all%3A%22consistently%20oriented%20double%20ray%22%20OR%20all%3A%22pair%20of%20an%20anti-ray%20and%20a%20ray%22%29&sortBy=submittedDate&sortOrder=descending&max_results=50",
+      "status": 200,
+      "utc": "2026-12-17T09:40:47.666471+00:00",
+      "response_sha256": "80d33cfa78dd40d2b7c029627a87d8a47d6d79462704b07b9e820126fc47bad3",
+      "records_returned": [
+        "2602.22912v1",
+        "2310.09857v2"
+      ]
+    },
+    {
+      "url": "https://api.crossref.org/works?query.title=double%20rays%20ubiquity%20digraphs&filter=from-pub-date:2024-01-01&rows=25",
+      "status": 200,
+      "utc": "2026-12-17T09:40:47.345207+00:00",
+      "response_sha256": "e798510ad87e6e8dc04449cfb1bd972ff28aecc29600040c2fc66e292909ad6b",
+      "records_returned": [
+        "10.1002/jgt.23216",
+        "10.1002/jgt.23114",
+        "10.61091/um128-06",
+        "10.2307/jj.16430742.85",
+        "10.4337/9781800888180.00029",
+        "10.1201/9781003573302-58",
+        "10.1201/9781003629368-8",
+        "10.2307/jj.23212025.15",
+        "10.1145/3765290",
+        "10.1093/9780191944352.003.0005",
+        "10.1016/j.dam.2025.12.037",
+        "10.1016/j.dam.2023.11.040",
+        "10.61091/jcmcc121-06",
+        "10.1515/9783035626384-006",
+        "10.1007/s00012-025-00900-z",
+        "10.1093/pq/pqag041",
+        "10.1016/j.disc.2026.115197",
+        "10.53841/bpsper.2025.49.1.21",
+        "10.5040/9781350022133.ch-1",
+        "10.5040/9798216445678.0006",
+        "10.14738/aivp.1402.20191",
+        "10.1002/jgt.70043",
+        "10.61091/ars164-08",
+        "10.1038/s41562-024-02049-6",
+        "10.1201/9781003529903-2"
+      ]
+    },
+    {
+      "url": "https://api.crossref.org/works?query.bibliographic=ubiquity%20oriented%20double%20rays%20digraph&rows=20",
+      "status": 200,
+      "utc": "2026-12-17T09:39:11.771745+00:00",
+      "response_sha256": "915a267022e0dc4193fef3c5c9144247b59630284cae2584746037ad838deafb",
+      "records_returned": [
+        "10.1002/jgt.23216",
+        "10.1002/jgt.23114",
+        "10.1145/1276162.1276167",
+        "10.1145/1241854.1247273",
+        "10.1145/1162511.1159403",
+        "10.1016/b978-0-12-778452-6.50009-1",
+        "10.1016/s0021-9800(67)80101-7",
+        "10.1145/1103081.1093482",
+        "10.1145/1119621.1117663",
+        "10.1145/1195937.1187562",
+        "10.1016/j.dam.2014.04.001",
+        "10.1145/763932.763923",
+        "10.1145/1140629.1133943",
+        "10.1145/763940.763931",
+        "10.1145/1366313.1621733",
+        "10.1145/1066340.1066345",
+        "10.1145/1183081.1183085",
+        "10.1145/763766.763767",
+        "10.1145/763895.763896",
+        "10.1145/1103039.1103042"
+      ]
+    },
+    {
+      "url": "https://api.datacite.org/dois?query=%22double%20ray%22%20AND%20ubiquity&page[size]=50",
+      "status": 200,
+      "utc": "2026-12-17T09:39:11.771820+00:00",
+      "response_sha256": "28feb7cc487d6b3adf289ea6b3b61fd88bc1285504dd385cbf92fc536e02a6c5",
+      "matched_by_index": 2,
+      "records_returned": [
+        "10.48550/arxiv.2602.22912",
+        "10.48550/arxiv.2310.09857"
+      ]
+    },
+    {
+      "url": "https://api.datacite.org/dois?query=%22oriented%20double%20rays%22%20OR%20%22directed%20double%20ray%22%20OR%20%22ubiquity%20problems%20in%20infinite%20digraphs%22&page[size]=50",
+      "status": 200,
+      "utc": "2026-12-17T09:40:03.242617+00:00",
+      "response_sha256": "da27d1bf4131eff9d98ee74297f3113f2760184f375b85b5bbb48695e38afed2",
+      "matched_by_index": 2,
+      "records_returned": [
+        "10.48550/arxiv.2602.22912",
+        "10.48550/arxiv.2310.09857"
+      ]
+    },
+    {
+      "url": "https://api.datacite.org/dois?query=%28titles.title%3Aubiquity%20OR%20titles.title%3Aubiquitous%29%20AND%20%28titles.title%3Aray%2A%20OR%20titles.title%3Adigraph%2A%29&page[size]=50",
+      "status": 200,
+      "utc": "2026-12-17T09:40:46.635148+00:00",
+      "response_sha256": "56347065d83f774aeafbf572e12b5fad2aabd843b8b4a6c67f16ef246265040a",
+      "matched_by_index": 21,
+      "records_returned": [
+        "10.25345/c5x63bk77",
+        "10.48550/arxiv.2602.12282",
+        "10.48550/arxiv.2602.22912",
+        "10.3204/pubdb-2026-00199",
+        "10.3204/pubdb-2025-05632",
+        "10.48550/arxiv.2507.05215",
+        "10.3929/ethz-c-000786871",
+        "10.48550/arxiv.2210.06952",
+        "10.60692/fes1w-aw423",
+        "10.60692/91fsj-9e919",
+        "10.48550/arxiv.2310.09857",
+        "10.48550/arxiv.astro-ph/0107510",
+        "10.48550/arxiv.astro-ph/0504450",
+        "10.48550/arxiv.astro-ph/0606184",
+        "10.48550/arxiv.1202.5877",
+        "10.48550/arxiv.1209.5101",
+        "10.48550/arxiv.1212.1486",
+        "10.48550/arxiv.1509.04871",
+        "10.48550/arxiv.2008.02175",
+        "10.48550/arxiv.2104.05181",
+        "10.48550/arxiv.2109.04388"
+      ]
+    },
+    {
+      "url": "https://www.erdosproblems.com/search/double%20ray",
+      "status": 200,
+      "utc": "2026-12-17T09:40:46.440201+00:00",
+      "response_sha256": "de351d6c428a89b6ad258e3b61c48ff387abf9cf1f164d075ccc7b1bfb522e52",
+      "no_results_notice": true
+    },
+    {
+      "url": "https://www.erdosproblems.com/search/ubiquity",
+      "status": 200,
+      "utc": "2026-12-17T09:40:46.614846+00:00",
+      "response_sha256": "c14483c025e6ba4af97bcb79a0ce452c0554d82f58385ce4c008393f07758bd5",
+      "no_results_notice": true
+    },
+    {
+      "url": "https://api.crossref.org/works?rows=3&query.title=Die%20Maximalzahl%20fremder%20zweiseitig%20unendlicher%20Wege%20in%20Graphen%20Halin",
+      "status": 200,
+      "utc": "2026-12-17T09:41:17.178516+00:00",
+      "response_sha256": "273596f7d6310f2d8b8d33c4683bf2cb99dce1a5c72e959a72b22fa2e24cd773",
+      "records_returned": [
+        "10.1002/mana.19700440109",
+        "10.1002/mana.19650300106",
+        "10.1007/978-3-0348-5936-3_4"
+      ]
+    },
+    {
+      "url": "https://api.crossref.org/works/10.1002/jgt.70084",
+      "status": 200,
+      "utc": "2026-12-17T10:16:16.690096+00:00",
+      "response_sha256": "d6d220f5d77d85109b68c162058d0a84b0ff9653d6f5fbc6749f10c8ec086572",
+      "records_returned": [
+        "10.1002/jgt.70084"
+      ]
+    },
+    {
+      "url": "https://api.crossref.org/works?rows=5&query.title=On%20ubiquity%20problems%20in%20infinite%20digraphs",
+      "status": 200,
+      "utc": "2026-12-17T10:16:16.690416+00:00",
+      "response_sha256": "c9c1df8975f6480ec26c4fb660929c7e3c3c75fba204ed7b35b64c30413e0a05",
+      "records_returned": [
+        "10.1007/s10114-002-0220-8",
+        "10.1016/s0095-8956(76)80008-1",
+        "10.1016/j.akcej.2017.02.005",
+        "10.1016/j.ejc.2026.104370",
+        "10.1007/bf01303511"
+      ]
+    },
+    {
+      "url": "https://lefttosolve.com/p/arxiv-2310.09857",
+      "status": 200,
+      "utc": "2026-12-17T09:40:04.535847+00:00",
+      "response_sha256": "e56b32b1e247175537f86372a01febdd82d43bf87831f86b45f87b8dd3284544"
+    },
+    {
+      "url": "https://wiki.lefttosolve.com/api/problem/arxiv-2310.09857",
+      "status": 200,
+      "utc": "2026-12-17T09:40:04.034772+00:00",
+      "response_sha256": "336c58c88aac7da914475d0cfe9077787e1c204f5e1b6dfe20bcb4cc153f1635",
+      "progress": {
+        "open": 1,
+        "solved": 0,
+        "closed": false
+      },
+      "root_declaration": "https://github.com/lefttosolve2/open-math-agents/blob/74e7380d8468abff4b4b4e1be71b9e3a60033189/statements/arxiv-2310.09857.lean#L40-L43"
+    },
+    {
+      "url": "https://nilradical.ai/sitemap.xml",
+      "status": 200,
+      "utc": "2026-12-17T09:40:11.868612+00:00",
+      "response_sha256": "65546435a3b598b906c5ca2892dc01f11efe439ed3db8c5c18b9ebe2600dbc3b",
+      "target_word_hits": 0
+    },
+    {
+      "url": "https://nilradical.ai/",
+      "status": 200,
+      "utc": "2026-12-17T09:39:12.850059+00:00",
+      "response_sha256": "7fd882c733e0965f51e1c046951b4c1148a1bcda3c17791bb73b5c97291ae624",
+      "target_word_hits": 0
+    },
+    {
+      "url": "https://api.openalex.org/works?filter=cites:W4406084636%7CW7131859188&per_page=50",
+      "status": 200,
+      "utc": "2026-12-17T09:40:03.242070+00:00",
+      "response_sha256": "da8066f0eaa88e46d2147bc7d935bae1e671b6550e976d618c7689de02fb78f8",
+      "matched_by_index": 1,
+      "records_returned": [
+        "W7131859188"
+      ]
+    },
+    {
+      "url": "https://api.openalex.org/works?filter=from_publication_date:2024-01-01&search=ubiquity%20digraphs%20ray%20anti-ray&per_page=50",
+      "status": 200,
+      "utc": "2026-12-17T09:40:03.242422+00:00",
+      "response_sha256": "ba54e5117323acf2e05f3fe6dd1a1c77772cde0fceebe94e3e04d17886ad1042",
+      "matched_by_index": 3,
+      "records_returned": [
+        "W7131859188",
+        "W7135082639",
+        "W4405034983"
+      ]
+    },
+    {
+      "url": "https://api.openalex.org/works?search=%22double%20ray%22%20ubiquity&per-page=50",
+      "status": 200,
+      "utc": "2026-12-17T09:39:11.771400+00:00",
+      "response_sha256": "4e8108fed611e4daccf69bcf25838eef69031e87bcc8a317ec1f5dd8e05ff7e6",
+      "matched_by_index": 22,
+      "records_returned": [
+        "W4406084636",
+        "W7131859188",
+        "W3039335001",
+        "W1721864219",
+        "W4281980202",
+        "W4396867239",
+        "W4321375513",
+        "W4402927348",
+        "W1984897048",
+        "W2097224643",
+        "W7154073166",
+        "W4411734593",
+        "W2156361463",
+        "W2949112060",
+        "W2027315812",
+        "W2433753645",
+        "W4387641875",
+        "W4405034983",
+        "W7214166102",
+        "W3204880066",
+        "W1474861480",
+        "W590297422"
+      ]
+    },
+    {
+      "url": "https://data.palomar-registry.org/api/v1/results?q=digraph",
+      "status": 200,
+      "utc": "2026-12-17T09:41:17.178658+00:00",
+      "response_sha256": "be0c49749ce8634031d3a8d6b1220e7e6fd2514e3aba7751e8644a63274deab5",
+      "registry_revision": 2873,
+      "records_returned": [
+        "PALOMAR-2026-12-09-000010",
+        "PALOMAR-2026-12-08-000061",
+        "PALOMAR-2026-12-08-000012",
+        "PALOMAR-2026-12-05-000003",
+        "PALOMAR-2026-11-29-000104",
+        "PALOMAR-2026-11-20-000001",
+        "PALOMAR-2026-10-13-000007",
+        "PALOMAR-2026-10-18-000022",
+        "PALOMAR-2026-10-16-000016",
+        "PALOMAR-2026-10-14-000005",
+        "PALOMAR-2026-09-30-000001",
+        "PALOMAR-2026-09-12-000004"
+      ],
+      "more": false
+    },
+    {
+      "url": "https://data.palomar-registry.org/api/v1/results?q=ubiquity%20digraph",
+      "status": 200,
+      "utc": "2026-12-17T09:40:46.439933+00:00",
+      "response_sha256": "bc0f78dcd7d1704e74783a20d85d8d6b00e1d998ab5c3df08018f668617d7278",
+      "registry_revision": 2873,
+      "records_returned": [],
+      "more": false
+    },
+    {
+      "url": "https://data.palomar-registry.org/api/v1/results?q=double%20ray",
+      "status": 200,
+      "utc": "2026-12-17T09:40:46.439553+00:00",
+      "response_sha256": "bc0f78dcd7d1704e74783a20d85d8d6b00e1d998ab5c3df08018f668617d7278",
+      "registry_revision": 2873,
+      "records_returned": [],
+      "more": false
+    },
+    {
+      "url": "https://data.palomar-registry.org/api/v1/results?q=DoubleRay",
+      "status": 200,
+      "utc": "2026-12-17T09:41:17.178594+00:00",
+      "response_sha256": "bc0f78dcd7d1704e74783a20d85d8d6b00e1d998ab5c3df08018f668617d7278",
+      "registry_revision": 2873,
+      "records_returned": [],
+      "more": false
+    },
+    {
+      "url": "https://data.palomar-registry.org/api/v1/results?q=HasDisjointDoubleRays",
+      "status": 200,
+      "utc": "2026-12-17T09:40:46.440028+00:00",
+      "response_sha256": "bc0f78dcd7d1704e74783a20d85d8d6b00e1d998ab5c3df08018f668617d7278",
+      "registry_revision": 2873,
+      "records_returned": [],
+      "more": false
+    },
+    {
+      "url": "https://data.palomar-registry.org/api/v1/results?q=ubiquity",
+      "status": 200,
+      "utc": "2026-12-17T09:40:46.440120+00:00",
+      "response_sha256": "bc0f78dcd7d1704e74783a20d85d8d6b00e1d998ab5c3df08018f668617d7278",
+      "registry_revision": 2873,
+      "records_returned": [],
+      "more": false
+    },
+    {
+      "url": "https://api.zbmath.org/v1/document/_search?search_string=ti%3Aubiquity%20%26%20ti%3Aray%2A&results_per_page=50",
+      "status": 200,
+      "utc": "2026-12-17T09:39:11.772038+00:00",
+      "response_sha256": "53c2bc33762066e77f99d4c1be8e1fd4b23019f1f8f5f37e3e3726bb68e27f6b",
+      "records_returned": [
+        7903757,
+        8035805
+      ]
+    },
+    {
+      "url": "https://api.zbmath.org/v1/document/_search?search_string=ti%3Aubiquity%20%26%20ti%3Adigraph%2A&results_per_page=50",
+      "status": 200,
+      "utc": "2026-12-17T09:40:03.242569+00:00",
+      "response_sha256": "6df56c7710b29fbbe5f3cf952c6524231540c0f8a53e4ac309b4357d4f4e6f72",
+      "records_returned": [
+        902968054
+      ]
+    },
+    {
+      "url": "https://zenodo.org/api/records?q=%22double%20ray%22%20AND%20ubiquity&size=25",
+      "status": 200,
+      "utc": "2026-12-17T09:40:03.512484+00:00",
+      "response_sha256": "3edc1ebf9d6fa8c99c018b7c3fa3a37836b0b451d251f82df9995def3ea45f34",
+      "matched_by_index": 0
+    },
+    {
+      "url": "https://zenodo.org/api/records?q=%22directed%20double%20ray%22%20OR%20%22oriented%20double%20rays%22%20OR%20%22arxiv-2310.09857%22&size=25",
+      "status": 200,
+      "utc": "2026-12-17T09:40:03.734716+00:00",
+      "response_sha256": "0ca04cb30c1b267284b4a5c666702bd7de4dbfa159acc4154f7335bd62db7fd3",
+      "matched_by_index": 0
+    },
+    {
+      "url": "https://zenodo.org/api/records?q=title%3A%28ubiquity%20OR%20ubiquitous%29%20AND%20title%3A%28digraph%2A%20OR%20ray%2A%29&size=25",
+      "status": 200,
+      "utc": "2026-12-17T09:40:47.206559+00:00",
+      "response_sha256": "82a826e3ddf2a37a8772a390fa6ca5aea3fb1c9d0a55d313c90d16c023542464",
+      "matched_by_index": 0
+    }
+  ],
+  "github_searches": [
+    {
+      "kind": "code",
+      "query": "\"consistently oriented double ray\"",
+      "repository": null,
+      "returned": 10,
+      "selected_links": [
+        "https://github.com/google-deepmind/formal-papers/blob/6fbdced1be1cb1154052f19f5ca64052e32dc819/PaperLib/Combinatorics/Digraph/Ends.lean",
+        "https://github.com/Toolbloxindex/solved-problems/blob/df0a6227cefb33c4807ce70ccdd5406a73189686/formalizations/arxiv-2310.09857/README.md",
+        "https://github.com/oneski/left-to-solve-dossiers/blob/ee93dd2262342373d7c0042b1ca7c5209fbb241d/dossiers/arxiv-2310.09857.md",
+        "https://github.com/Toolbloxindex/solved-problems/blob/df0a6227cefb33c4807ce70ccdd5406a73189686/formalizations/arxiv-2310.09857/statement.lean",
+        "https://github.com/google-deepmind/formal-papers-2024/blob/ddfd8d4fc6153b3db68d4d48a269a10cba85e6a3/arxiv/2412.01514/Papers/arxiv_2412_01514/Counterexample.lean",
+        "https://github.com/Toolbloxindex/solved-problems/blob/df0a6227cefb33c4807ce70ccdd5406a73189686/formalizations/arxiv-2310.09857/meta.json"
+      ]
+    },
+    {
+      "kind": "code",
+      "query": "\"double ray\"",
+      "repository": "google-deepmind/formal-conjectures",
+      "returned": 0,
+      "selected_links": []
+    },
+    {
+      "kind": "code",
+      "query": "\"double ray\" \"ubiquity\"",
+      "repository": null,
+      "returned": 18,
+      "selected_links": [
+        "https://github.com/google-deepmind/formal-papers/blob/6fbdced1be1cb1154052f19f5ca64052e32dc819/PaperLib/Combinatorics/Digraph/Ends.lean",
+        "https://github.com/Toolbloxindex/solved-problems/blob/df0a6227cefb33c4807ce70ccdd5406a73189686/formalizations/arxiv-2310.09857/README.md",
+        "https://github.com/oneski/left-to-solve-dossiers/blob/ee93dd2262342373d7c0042b1ca7c5209fbb241d/dossiers/arxiv-2310.09857.md",
+        "https://github.com/Toolbloxindex/solved-problems/blob/df0a6227cefb33c4807ce70ccdd5406a73189686/formalizations/arxiv-2310.09857/statement.lean",
+        "https://github.com/google-deepmind/formal-papers-2024/blob/ddfd8d4fc6153b3db68d4d48a269a10cba85e6a3/arxiv/2412.01514/Papers/arxiv_2412_01514/Counterexample.lean",
+        "https://github.com/google-deepmind/formal-papers-2024/blob/ddfd8d4fc6153b3db68d4d48a269a10cba85e6a3/arxiv/2412.01514/README.md",
+        "https://github.com/Toolbloxindex/solved-problems/blob/df0a6227cefb33c4807ce70ccdd5406a73189686/formalizations/arxiv-2310.09857/meta.json",
+        "https://github.com/google-deepmind/formal-papers-2024/blob/ddfd8d4fc6153b3db68d4d48a269a10cba85e6a3/arxiv/2412.01514/Papers/arxiv_2412_01514/DoubleRayGlueing.lean"
+      ]
+    },
+    {
+      "kind": "issue",
+      "query": "\"directed double ray\" ubiquity",
+      "repository": null,
+      "returned": 0,
+      "selected_links": []
+    },
+    {
+      "kind": "repo",
+      "query": "\"double ray\" digraph ubiquity",
+      "repository": null,
+      "returned": 0,
+      "selected_links": []
+    },
+    {
+      "kind": "code",
+      "query": "\"arxiv-2310.09857\"",
+      "repository": "lefttosolve2/open-math-agents",
+      "returned": 0,
+      "selected_links": []
+    },
+    {
+      "kind": "issue",
+      "query": "\"arxiv-2310.09857\"",
+      "repository": null,
+      "returned": 0,
+      "selected_links": []
+    },
+    {
+      "kind": "code",
+      "query": "\"HasDisjointDoubleRays\"",
+      "repository": null,
+      "returned": 2,
+      "selected_links": [
+        "https://github.com/oneski/left-to-solve-dossiers/blob/ee93dd2262342373d7c0042b1ca7c5209fbb241d/dossiers/arxiv-2310.09857.md",
+        "https://github.com/Toolbloxindex/solved-problems/blob/df0a6227cefb33c4807ce70ccdd5406a73189686/formalizations/arxiv-2310.09857/statement.lean"
+      ]
+    },
+    {
+      "kind": "code",
+      "query": "\"double ray\"",
+      "repository": "teorth/erdosproblems",
+      "returned": 0,
+      "selected_links": []
+    },
+    {
+      "kind": "code",
+      "query": "\"ubiquitous\" \"digraph\"",
+      "repository": "google-deepmind/formal-conjectures",
+      "returned": 0,
+      "selected_links": []
+    }
+  ]
+}

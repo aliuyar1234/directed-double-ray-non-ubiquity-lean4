@@ -1,0 +1,16 @@
+name = "doubleRays"
+version = "1.0.0"
+defaultTargets = ["Cylinder", "Interface", "Main"]
+
+[leanOptions]
+autoImplicit = false
+warningAsError = true
+
+[[lean_lib]]
+name = "Cylinder"
+
+[[lean_lib]]
+name = "Interface"
+
+[[lean_lib]]
+name = "Main"

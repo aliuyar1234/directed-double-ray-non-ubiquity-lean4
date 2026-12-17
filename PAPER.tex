@@ -1,0 +1,618 @@
+\documentclass[11pt]{article}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\usepackage[margin=1in,letterpaper]{geometry}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,microtype,xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\definecolor{ink}{RGB}{19,67,103}
+\definecolor{sea}{HTML}{006F71}
+\definecolor{rust}{HTML}{AD451F}
+\definecolor{slate}{HTML}{526878}
+\definecolor{mist}{HTML}{EAF1F4}
+\usepackage[colorlinks=true,urlcolor=ink,citecolor=ink,linkcolor=ink,
+  pdftitle={Non-ubiquity of the consistently oriented double ray},pdfauthor={Ali Uyar}]{hyperref}
+\usepackage{bookmark}
+\newcommand{\doilink}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\emergencystretch=2em
+\raggedbottom
+\clubpenalty=8000
+\widowpenalty=8000
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\D}{\mathcal D}
+\newcommand{\strip}{\mathcal S}
+\newcommand{\Pp}[2]{P_{#1}(#2)}
+\newcommand{\Qq}[2]{Q_{#1}(#2)}
+\newcommand{\repolink}{https://github.com/aliuyar1234/directed-double-ray-non-ubiquity-lean4}
+
+\title{\textbf{Non-ubiquity of the consistently\\oriented double ray}\\[4pt]
+\large A one-ended counterexample in infinite digraphs}
+\author{Ali Uyar\\
+\small Independent Researcher, Austria\\
+\small \href{https://orcid.org/0009-0005-7490-8446}{ORCID 0009-0005-7490-8446}
+\quad $\cdot$ \quad \href{https://aliuyar.dev/math/directed-double-ray-non-ubiquity/}{aliuyar.dev}}
+\date{17 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We construct a countable, locally finite, one-ended digraph containing
+arbitrarily large finite families of vertex-disjoint consistently oriented
+double rays and no infinite such family. In fact, a disjoint family of rays
+and anti-rays containing at least one of each kind is always finite.
+The construction uses finite strips of a square grid with a cyclic order
+on groups of rows and columns. Reversing the orientation of successive
+strips prevents disjoint paths of opposite signs from changing groups,
+even when they cross a boundary repeatedly. The counterexample, including its
+single directed end, is verified in Lean~4.
+\end{abstract}
+
+\noindent\small\textbf{MSC 2020.} 05C63, 05C20. \quad
+\textbf{Keywords.} Infinite digraphs, ubiquity, directed double rays, vertex-disjoint paths, directed ends.\par
+\noindent\textbf{Preprint and Lean sources.} \doilink{10.5281/zenodo.25324157}
+\quad $\cdot$ \quad \href{\repolink}{Lean sources and verification}.\par
+\medskip\noindent\textbf{Status.} Pure Lean 4 (zero external package dependencies) checks all main theorems end to end using only the standard axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}. Independent human peer review is pending.\par\normalsize
+
+\section{The packing problem}
+
+A digraph $H$ is \emph{ubiquitous} if every digraph containing $n$ disjoint
+copies of $H$ for every positive integer $n$ contains infinitely many disjoint
+copies. Throughout, copies are subdigraphs and disjointness is vertex
+disjointness. A \emph{directed double ray} is the digraph on $\Z$ with
+arcs $k\to k+1$. A \emph{ray} has the same rule on $\N=\{0,1,\ldots\}$,
+and an \emph{anti-ray} has the reversed rule.
+
+Halin proved ubiquity of the undirected double ray~\cite{Halin}.
+Gut, Krill and Reich asked whether the directed double ray is ubiquitous
+\cite[Problem~1.3]{GKR1} and classified all other orientations of the
+double ray~\cite[Theorem~1.3 and Problem~1.4]{GKR2}. Hamann and Heuer
+reduced the remaining question to one-ended digraphs~\cite[Theorem~1.2]{HH2}.
+
+\begin{theorem}\label{thm:main}
+There is a countable, locally finite digraph $\D$ with one directed end
+such that
+\begin{enumerate}
+\item for every $n\in\N$, $\D$ contains $n$ disjoint directed double rays,
+\item every disjoint family of rays and anti-rays in $\D$ containing at
+least one ray and one anti-ray is finite.
+\end{enumerate}
+\end{theorem}
+
+Taking the two disjoint halves of each double ray gives the negative
+answer. A turn in an oriented double ray is a vertex of in-degree two
+or out-degree two. Combining the theorem with~\cite[Theorem~1.3]{GKR2}
+completes the classification.
+
+\begin{corollary}\label{cor:classification}
+An orientation of the double ray is ubiquitous precisely when its
+number of turns is finite and odd.
+\end{corollary}
+
+Hamann and Heuer also constructed a digraph with infinitely many
+disjoint rays and infinitely many disjoint anti-rays in which every ray
+meets every anti-ray~\cite[Theorem~4.1]{HH1}. Their next problem asks
+about the additional hypothesis of arbitrarily large finite families
+containing both signs. Theorem~\ref{thm:main} supplies that hypothesis.
+
+The proof separates two issues. Within one strip, opposite passages
+that miss each other are forced into a single group. Between two
+successive strips a path can use many excursions, each returning to the
+same boundary. The reversal of orientation forces all these excursions
+to remain in a half-open interval of the cyclic order. This second
+restriction makes the group permanent.
+
+\newpage
+\section{The digraph}
+
+The seams $S_0,S_1,\ldots$ are disjoint finite sets of vertices. Between
+$S_t$ and $S_{t+1}$ put a strip $\strip_t$. For the description of this
+strip fix
+\[
+ m=t+3,\qquad M=m^2,\qquad
+ I_i=[\ell_i,u_i]\cap\Z,\qquad
+ \ell_i=mi,\quad u_i=m(i+1)-1 \quad (i\in\Z).
+\]
+There are $m$ active groups in this strip, in the cyclic order
+$0,1,\ldots,m-1$. When a group is used as a coordinate of the grid we
+also use its integer lifts, with period $m$.
+
+\paragraph{The grid.}
+Take all integer points $(x,y)$ with
+\begin{equation}\label{eq:band}
+ x\in I_i,\qquad y\in I_j,\qquad i<j<i+m
+\end{equation}
+for some $i,j\in\Z$. Identify simultaneous translates by $(M,M)$.
+In the lift each row of group $i$ has columns from $\ell_{i+1}$ to
+$u_{i+m-1}$, and each column of group $j$ has rows from $\ell_{j-m+1}$
+to $u_{j-1}$. In the drawing convention, $x$ increases downwards and
+$y$ increases to the right. In an \emph{increasing} strip we put in all
+unit steps increasing one coordinate and keeping the other fixed,
+provided both endpoints are present. The quotient is finite. A walk
+in it lifts to unit steps once the first representative is fixed.
+
+\paragraph{The ports.}
+At $S_t$, group $i\in\{0,\ldots,m-1\}$ has positive ports $\Pp{i}{a}$
+and negative ports $\Qq{i}{a}$ for $0\le a\le i$. The same ports exist
+at $S_{t+1}$, with the additional group $m$ first appearing there.
+The new group has no edges into $\strip_t$. Write
+\[
+\begin{array}{ll}
+ L_i(a)=(mi+a,\ell_{i+1}), & R_i(a)=(mi+a,u_{i+m-1}),\\
+ T_i(a)=(\ell_{i-m+1},mi+a), & B_i(a)=(u_{i-1},mi+a).
+\end{array}
+\]
+These are the left and right ends of a row and the top and bottom ends
+of a column, respectively. Their images in the quotient are understood.
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Strip & Positive route & Negative route\\
+\midrule
+$t$ even & $\Pp{i}{a}_t\to L_i(a)\ \cdots\ R_i(a)\to \Pp{i}{a}_{t+1}$
+& $\Qq{i}{a}_{t+1}\to T_i(a)\ \cdots\ B_i(a)\to \Qq{i}{a}_t$\\[3pt]
+$t$ odd & $\Pp{i}{a}_t\to R_i(a)\ \cdots\ L_i(a)\to \Pp{i}{a}_{t+1}$
+& $\Qq{i}{a}_{t+1}\to B_i(a)\ \cdots\ T_i(a)\to \Qq{i}{a}_t$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here the subscript after the parentheses denotes the seam. The dots
+follow the indicated row or column. The even strips are increasing.
+Each odd strip is obtained from the increasing one of its size by
+reversing all arrows and interchanging the two seams. There are no
+other arcs. The two types of ports stay distinct even where the ends
+of the corresponding grid lines coincide with ends of other lines.
+
+Every vertex has neighbours in only finitely many finite pieces. The
+digraph is countable and locally finite. The formal model allows unused
+coordinate names as isolated vertices. They affect neither the paths
+nor the ends.
+
+\paragraph{Canonical tails.}
+For each fixed $i$, starting when this group first appears, the positive
+routes concatenate to $i+1$ disjoint rays and the negative routes to
+$i+1$ disjoint anti-rays. All $2(i+1)$ tails are mutually disjoint. A row
+and a column of the same group have no common point by~\eqref{eq:band}.
+
+
+\newpage
+\section{Joining a finite family}\label{sec:finite}
+
+Fix an even $t$ and put $i=t=m-3$. Use the canonical tails of group
+$i$ from $S_{t+1}$ outwards. In $\strip_t$, for each $a=0,\ldots,i$ we
+will connect $\Qq{i}{a}_{t+1}$ to $\Pp{i}{i-a}_{t+1}$. These connections
+lie entirely on the earlier side of the seam.
+
+Put $b=i-a$. From $T_i(a)$ go down, right, down and right,
+with successive bends at
+\begin{equation}\label{eq:bends}
+ (-m+b,mi+a),\qquad (-m+b,m(i+1)+a),\qquad (mi+b,m(i+1)+a).
+\end{equation}
+Finish at $R_i(b)$. The intermediate row belongs to group $-1$ and the
+intermediate column to group $i+1$. The successive turning squares
+have group pairs $(-1,i)$, $(-1,i+1)$ and $(i,i+1)$.
+All three satisfy~\eqref{eq:band}, including when $i=0$. Each row and
+column in the lift is an interval, so all four segments exist.
+
+\begin{figure}[h!]
+\centering
+\begin{tikzpicture}[x=0.308cm,y=-0.308cm,
+    tinylabel/.style={font=\footnotesize,text=slate},
+    route/.style={line width=1.35pt,line join=round,-{Stealth[length=2mm,width=1.3mm]}}]
+  \foreach \r in {0,...,4}{
+    \pgfmathtruncatemacro{\s}{5*\r}
+    \pgfmathtruncatemacro{\id}{\r-2}
+    \foreach \k in {0,...,3}{
+      \pgfmathtruncatemacro{\l}{\s+5*\k}
+      \pgfmathtruncatemacro{\cid}{\r+\k-1}
+      \ifodd\k
+        \fill[mist] (\l-.47,\s-.47) rectangle (\l+4.47,\s+4.47);
+      \else
+        \fill[mist!47!white] (\l-.47,\s-.47) rectangle (\l+4.47,\s+4.47);
+      \fi
+      \draw[slate!43,line width=.35pt] (\l-.47,\s-.47) rectangle (\l+4.47,\s+4.47);
+      \foreach \a in {0,...,4}{
+        \foreach \b in {0,...,4}{
+          \fill[slate!59] (\l+\a,\s+\b) circle[radius=.41pt];
+        }
+      }
+    }
+    \node[tinylabel,anchor=east] at (\s-.9,\s+2) {$\id$};
+  }
+  \node[tinylabel,anchor=east] at (-.9,-1.7) {$x$-group};
+  \foreach \j in {0,1,2}{
+    \pgfmathtruncatemacro{\id}{\j-1}
+    \node[tinylabel] at (5*\j+2,-1.7) {$\id$};
+  }
+  \foreach \a/\colorname in {0/ink,1/sea,2/rust}{
+    \draw[route,\colorname] (15+\a,-2.5) -- (15+\a,7-\a) -- (20+\a,7-\a)
+       -- (20+\a,22-\a) -- (41.3,22-\a);
+    \fill[\colorname] (15+\a,-2.5) circle[radius=1.45pt];
+    \foreach \x/\y in {15/7,20/7,20/22}{
+       \fill[\colorname] (\x+\a,\y-\a) circle[radius=1.65pt];
+    }
+  }
+  \node[text=ink,font=\small] at (16,-4.2) {$Q_2(0), Q_2(1), Q_2(2)$};
+  \node[text=ink,font=\small,anchor=east] at (41.6,25.9) {$P_2(0), P_2(1), P_2(2)$};
+  \node[tinylabel,anchor=west] at (19.8,-1.6) {column group $2$};
+  \node[tinylabel,anchor=west] at (25.1,3.8) {column group $3$};
+  \draw[slate,line width=.45pt] (19.5,-1.6)--(18.5,-1.6)--(18.5,-.6);
+  \draw[slate,line width=.45pt] (24.8,3.8)--(23.6,3.8)--(23.6,4.4);
+\end{tikzpicture}
+\caption{A lifted strip with $m=5$. The dots are grid vertices. Three
+disjoint connections return to the same seam. The leftmost incoming
+path takes the lowest outgoing row.}\label{fig:turn}
+\end{figure}
+
+In each turning square the bends follow an antidiagonal. Given
+$a<a'$, the bend for $a'$ is above and to the right of the bend for $a$.
+At a down-to-right bend the vertical segment for $a'$ ends above the
+horizontal segment for $a$, and the horizontal segment for $a'$ starts
+to the right of the vertical segment for $a$. For a right-to-down bend,
+exchange the two axes and the roles of the paths. Parallel segments of distinct paths are on
+different lines. The only remaining row-column pair has both groups
+equal to $i$, so has no crossing. All columns used lie between $mi$ and
+$mi+M-1$. Thus the quotient creates no further identifications.
+
+Joining the tails at the two ends of each connection gives $i+1$ disjoint
+directed double rays. Even $i$ are unbounded, proving the first assertion
+of Theorem~\ref{thm:main}.
+
+\newpage
+\section{Opposite passages in a single strip}\label{sec:cross}
+
+A \emph{trip} in a strip is a directed path between two of its seam ports
+with nonempty interior entirely in the grid of that strip.
+A \emph{positive passage} is a trip from $S_t$ to $S_{t+1}$ and a
+\emph{negative passage} is a trip from $S_{t+1}$ to $S_t$. A trip back
+to its starting seam is an \emph{excursion}. By construction the signs of
+both ports of a passage equal its sign. We first work in an increasing
+strip and use the integer lift throughout.
+
+\subsection*{Comparing paths on diagonals}
+
+Set $\tau(x,y)=x+y$. Every directed unit step increases $\tau$ by one.
+A lifted grid path therefore visits exactly one vertex at each integer
+time from its initial to its final time. At each step its row coordinate
+stays fixed or increases by one.
+At a given time the following are extremal among all allowed points
+on the same diagonal.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Largest possible row coordinate & $L_i(a)$ and $B_i(a)$\\
+Smallest possible row coordinate & $T_i(a)$ and $R_i(a)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For instance, a point strictly below $L_i(a)$ on this diagonal has
+row group at least $i$ and column group at most $i$, which is excluded.
+A point strictly above $R_i(a)$ has row group at most $i$ and column
+group at least $i+m$. Similarly a point below $B_i(a)$ has row group
+at least $i$ and column group at most $i$. A point above $T_i(a)$
+has row group at most $i-m$ and column group at least $i$.
+Here all comparisons are on the diagonal of the stated endpoint.
+
+\begin{lemma}[Diagonal comparison]\label{lem:compare}
+Suppose two lifted paths $A$ and $B$ have overlapping time intervals.
+If at the first common time the row of $A$ is at least the row of $B$,
+and at the last common time it is at most the row of $B$, then they meet.
+\end{lemma}
+\begin{proof}
+The row difference changes by at most one per step, so at some common
+time it vanishes. The column coordinates then agree as well.
+\end{proof}
+
+\begin{lemma}[Passages]\label{lem:through}
+In any strip a disjoint positive and negative passage have the same
+group at all four ports. Throughout the strip the positive passage
+stays in that row group and the negative passage in that column group.
+\end{lemma}
+\begin{proof}
+For the increasing strip write the lifted grid portions in their directed
+orders as
+\[
+ A\colon L_i(a)\longrightarrow R_k(b),\qquad
+ B\colon T_l(c)\longrightarrow B_j(d).
+\]
+Choose the lift of $B$ so that $i<j\le i+m$. Monotonicity gives $k\ge i$
+and $l\le j$. We have $\tau(L_i(a))\le\tau(B_j(d))$ since both coordinates
+are ordered this way. If $l<k+m$, then likewise
+$\tau(T_l(c))\le\tau(R_k(b))$. Thus the time intervals overlap. At the first common time either $A$ starts at a largest row
+or $B$ starts at a smallest row. At the last common time either
+$A$ ends at a smallest row or $B$ ends at a largest row.
+Lemma~\ref{lem:compare} forces a meeting of the lifts, hence of the
+passages in the quotient. Disjointness forces
+\[
+ k+m\le l\le j\le i+m\le k+m.
+\]
+All inequalities are equalities. The claim follows from monotonicity.
+Reversing the paths and interchanging the seams proves it for the
+decreasing strip as well.
+\end{proof}
+
+\newpage
+\section{Excursions and the change of orientation}\label{sec:excursion}
+
+Suppose there is a negative passage that stays in column group $g$.
+We use it as a barrier. It will always come from an anti-ray disjoint
+from the ray whose excursions we are considering.
+
+\begin{lemma}[Excursions]\label{lem:cap}
+In an increasing strip, an excursion disjoint from this negative passage
+goes strictly forward in cyclic group order without passing strictly
+across $g$. Precisely, its port groups have lifts $a,b$ with $a<b$ and
+with no lift of $g$ strictly between them. For a decreasing strip the
+order is reversed.
+\end{lemma}
+\begin{proof}
+At the earlier seam an excursion runs from a positive to a negative
+port. Its grid portion $A$ goes from $L_a(u)$ to $B_b(v)$. The row
+coordinate cannot decrease, so $a<b$. Suppose $a<h<b$ for some lift
+$h$ of $g$. Use the lift $B$ of the negative passage from $T_h(c)$ to
+$B_h(d)$. Then
+\[
+  \tau(L_a(u))\le \tau(B_h(d)) < \tau(B_b(v)).
+\]
+The two time intervals overlap. Their first common time is the start
+of $A$ or of $B$. In either case $A$ has at least as large a row as
+$B$, by extremality. Their last common time is the end of $B$, when
+its row is maximal. This contradicts Lemma~\ref{lem:compare}.
+
+At the later seam an excursion runs from a negative to a positive
+port. Write its grid portion $A$ from $T_a(u)$ to $R_{b-m}(v)$, with
+the exit row indexed in this way to record its group $b$ modulo $m$.
+Monotonicity of the column gives $a<b$. If $a<h<b$, compare with
+the same $B$ as before. Now
+\[
+  \tau(T_a(u)) < \tau(T_h(c)) \le \tau(R_{b-m}(v)).
+\]
+The first common time is the start of $B$, when its row is minimal.
+The last common time is the end of $A$ or of $B$. In either case
+$A$ has at most as large a row as $B$, giving the same contradiction.
+Reversing the paths and interchanging the seams reverses the order
+of travel along an excursion, proving the last assertion.
+\end{proof}
+
+In particular, when an excursion starts outside the barrier group its
+target is strictly beyond its starting group and at most the next
+occurrence of the barrier group, in the indicated direction. The barrier
+group itself is an allowed endpoint. This distinction accounts for the
+half-open intervals in Section~\ref{sec:permanent}.
+
+\subsection*{A group for every sufficiently late strip}
+
+Let $F$ be a ray and $G$ a disjoint anti-ray, both read outwards from
+their finite endpoints. Since every bounded set of strips and seams
+contains only finitely many vertices of the construction, each path
+reaches arbitrarily late seams. For every sufficiently large $t$, each
+path has a passage across $\strip_t$. Indeed, take the last visit to
+$S_t$ before the first visit to $S_{t+1}$. On $G$ reverse this segment
+to read its arcs in their given direction.
+
+By Lemma~\ref{lem:through}, all positive passages of $F$ and negative
+passages of $G$ across the strip have a common group $g_t$. To see
+uniqueness, hold any one negative passage fixed and compare it with
+every positive passage. Then hold a positive passage fixed and compare
+it with every negative passage. This reason for uniqueness also applies
+when more disjoint rays or anti-rays are present. No assumption
+of monotone movement through the sequence of strips is involved.
+
+\newpage
+\section{Why the group cannot change}\label{sec:permanent}
+
+\begin{lemma}\label{lem:permanent}
+For the disjoint pair $F,G$ above, $g_t=g_{t+1}$ for every sufficiently
+large $t$.
+\end{lemma}
+\begin{proof}
+Consider $\strip_t$ on the left of the middle seam $S_{t+1}$ and
+$\strip_{t+1}$ on its right. Write $i=g_t$ and $j=g_{t+1}$.
+Orient the cyclic order on the middle seam in the direction in which
+left excursions travel. The old groups retain their relative cyclic
+order when the new group is inserted, irrespective of the change in
+strip width. Right excursions travel in
+the reverse order.
+
+Follow $F$ from its last visit to $S_t$ before its first visit to
+$S_{t+2}$, until that first visit. The first contact with the middle seam
+is a positive port of group $i$, and the last is a positive port of
+group $j$. Consecutive middle contacts bound excursions. From a
+positive port the path must enter the right strip and return to a
+negative port if it returns at all. From a negative port it must enter
+the left strip and return to a positive port. A newly appearing port
+has no connection to the left strip, so cannot serve as an intermediate
+contact requiring such a connection.
+
+Suppose $i\ne j$. Write $[j,i]$ for the interval running from $j$ to $i$
+in our chosen order, and use the analogous half-open notation.
+We claim that the contacts of $F$ on the middle seam obey
+\begin{equation}\label{eq:sector}
+  \text{positive groups lie in }(j,i],\qquad
+  \text{negative groups lie in }[j,i).
+\end{equation}
+This holds at the first contact. From a positive group $a\in(j,i]$,
+a right excursion must move strictly back without passing $j$,
+so ends at $b\in[j,a)$. From such a negative group $b$, a left
+excursion must move strictly forward without passing $i$, so ends
+in $(b,i]$. Both conclusions use Lemma~\ref{lem:cap} with the negative
+passages of $G$ in the respective strips. This proves~\eqref{eq:sector}
+by induction, contradicting the final contact at a positive port of
+group $j$.
+\end{proof}
+
+\begin{figure}[h!]
+\centering
+\begin{tikzpicture}[x=1.28cm,y=1cm,>=Stealth,font=\small]
+  \foreach \k in {0,...,7}{
+    \draw[slate!33,dotted] (\k,-.23)--(\k,1.56);
+  }
+  \draw[sea,line width=1.2pt] (0,1.3)--(7,1.3);
+  \draw[ink,line width=1.2pt] (0,0)--(7,0);
+  \foreach \k in {0,...,7}{
+    \fill[sea] (\k,1.3) circle (2.1pt);
+    \fill[ink] (\k,0) circle (2.1pt);
+  }
+  \draw[sea,line width=1.05pt,fill=white] (0,1.3) circle (3.4pt);
+  \draw[ink,line width=1.05pt,fill=white] (7,0) circle (3.4pt);
+  \node[anchor=east,text=sea] at (-.28,1.3) {positive};
+  \node[anchor=east,text=ink] at (-.28,0) {negative};
+  \node at (0,-.52) {$j$};
+  \node at (7,-.52) {$i$};
+  \node at (3,-.52) {$b$};
+  \node at (6,1.7) {$a$};
+  \draw[rust,->,line width=1.1pt,shorten >=3pt,shorten <=3pt] (6,1.3)--(3,0);
+  \draw[slate,->,line width=1.1pt,shorten >=3pt,shorten <=3pt] (3,0)--(4,1.3);
+  \node[text=rust,anchor=west] at (5.24,.5) {right excursion};
+  \node[text=slate,anchor=east] at (3.12,.8) {left excursion};
+\end{tikzpicture}
+\caption{The invariant at a middle seam, with the cyclic interval opened
+out from $j$ to $i$. Filled points are allowed. The positive port at
+$j$ is excluded, even when a negative port at $j$ is reachable.}
+\label{fig:sector}
+\end{figure}
+
+The open endpoints in~\eqref{eq:sector} matter. For example, a right
+excursion can reach the negative port of group $j$. Continuing from
+there requires a left excursion, which moves strictly away from $j$
+before a positive port can be reached. This is why even arbitrarily many
+returns to the middle seam cannot change groups.
+
+\newpage
+\section{Disjoint families and the end of the digraph}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+The construction gives countability and local finiteness, and
+Section~\ref{sec:finite} gives the finite double-ray packs.
+
+Call either a ray or an anti-ray an \emph{arm}. In a disjoint family
+of arms containing both signs, fix one ray $F$ and one
+anti-ray $G$. By Lemma~\ref{lem:permanent}, their passages use a fixed
+group $i$ from some strip onwards. Take any finite subfamily containing
+$F,G$ and take one strip sufficiently late for all its members to have
+passages. Comparing with $G$ forces all positive passages into group $i$.
+Comparing with $F$ forces all negative passages into that same group.
+There are only $i+1$ ports of each sign in the group. Hence the finite
+subfamily has at most $i+1$ members of either sign. Since this works
+for every such subfamily, the entire family is finite.
+
+It remains to check the assertion about ends. Following~\cite{HH1,HH2},
+two rays or anti-rays represent the same directed end if there are
+infinitely many disjoint directed paths from the first to the second,
+and likewise in the reverse direction. Internal vertices of a connecting
+path avoid both arms. A common vertex may give a path of length zero.
+
+Consider on $S_{t+1}$ the ports of groups already active in $\strip_t$.
+From a positive port one can reach any negative port of a different
+group through $\strip_{t+1}$ by turning once at the meeting of the
+corresponding row and column. From a negative port one can reach
+any positive port of a different group through $\strip_t$ in the same
+way. Each meeting exists by~\eqref{eq:band}, and the directions follow
+from the attachments at the seam. Thus any two of these ports are
+joined in either direction within the two strips. For ports of the same
+sign, use an intermediate port of opposite sign in a group different
+from both. For opposite signs in the same group, first reach a port
+of the original sign in a different group. At least three groups are
+always available.
+
+Now take any two arms, of either sign. In each sufficiently late
+$\strip_t$ they both have a passage, so they meet $S_{t+1}$ in ports
+already active in $\strip_t$. Join the two ports as above, delete loops
+from the resulting walk, and trim to the first contact with the second
+arm and the last preceding contact with the first arm, allowing equality.
+Taking $t$ in an arithmetic progression of step three gives pairwise
+disjoint paths. The same argument applies in the other direction. Thus
+all arms of $\D$ belong to a single directed end.
+\end{proof}
+
+\paragraph{Consequences for mixed families.}
+The canonical tails show that there are $n$ rays and $n$ anti-rays,
+all disjoint, for every $n$. Thus the answer to
+\cite[Problem~4.2]{HH1} is negative, even when the digraph has just
+one end. The same example answers Problems~1.1 and~1.3
+of~\cite{HH2} negatively. For every fixed positive integer $r$,
+it also has $r$ rays and $n$ anti-rays, all disjoint, for each finite $n$,
+while even one ray excludes an infinite disjoint family of anti-rays
+avoiding it. This answers Problem~5.2 of~\cite{HH2} negatively for
+every positive $r$. The example does not satisfy the hypothesis of
+Problem~5.3 there.
+
+\newpage
+\section{Formal verification}
+
+The accompanying Lean~4 development proves the assertions about
+the constructed digraph using the standard Lean distribution, with no
+external packages. Its independent interface uses an arc relation on a
+type $V$. A family indexed by $J$ is represented by a map
+$d\colon J\times\Z\to V$ satisfying
+\[
+ E(d(i,k),d(i,k+1)),\qquad
+ d(i,k)=d(j,l)\ \Longrightarrow\ i=j\text{ and }k=l .
+\]
+This imposes injectivity on each line and disjointness between lines,
+while permitting additional arcs of the host.
+
+The theorem \texttt{directedDoubleRayCounterexample} supplies one
+loopless host with these maps for all $J=\{0,\dots,n-1\}$ and none
+for $J=\N$. The theorem \texttt{notUbiquitous} also checks the negation
+of the universal implication with the two injectivity requirements
+written separately. The theorem \texttt{oneEndedObstruction} combines
+the double-ray statements, both mixed packing assertions, countability,
+local finiteness and the disjoint paths witnessing the single end, all for
+the same host.
+
+The proof of Lemma~\ref{lem:through} uses the integer lift. To check
+the seam argument, the formalization stores all completed trips of
+a finite walk. If the two groups differ, the region consisting of the
+earlier seams and the allowed part of the middle seam in
+\eqref{eq:sector} is closed under trips avoiding the fixed anti-ray.
+A walk to the next seam contradicts this closure. On the construction
+side, finite walks are shortened to simple paths before concatenation
+into copies indexed by $\Z$. No enumeration of finite examples enters
+these proofs.
+
+The checked result is the counterexample and its stated properties.
+Corollary~\ref{cor:classification} additionally invokes the published
+classification for orientations with turns. Problem numbers throughout
+refer to the arXiv versions listed below.
+
+\begin{thebibliography}{9}
+\setlength{\itemsep}{4pt}
+\bibitem{GKR1}
+F. Gut, T. Krill and F. Reich,
+Ubiquity of oriented rays,
+\emph{Journal of Graph Theory} \textbf{107} (2024), 200--211.
+\arx{2210.06952v3}. \doilink{10.1002/jgt.23114}.
+
+\bibitem{GKR2}
+F. Gut, T. Krill and F. Reich,
+On the ubiquity of oriented double rays,
+\emph{Journal of Graph Theory} \textbf{109} (2025), 62--67.
+\arx{2310.09857v2}. \doilink{10.1002/jgt.23216}.
+
+\bibitem{Halin}
+R. Halin,
+Die Maximalzahl fremder zweiseitig unendlicher Wege in Graphen,
+\emph{Mathematische Nachrichten} \textbf{44} (1970), 119--127.
+\doilink{10.1002/mana.19700440109}.
+
+\bibitem{HH1}
+M. Hamann and K. Heuer,
+An end degree for digraphs,
+\emph{Journal of Graph Theory} \textbf{113} (2026), 606--618.
+\arx{2412.01514v2}. \doilink{10.1002/jgt.70084}.
+
+\bibitem{HH2}
+M. Hamann and K. Heuer,
+On ubiquity problems in infinite digraphs,
+preprint (2026). \arx{2602.22912v1}.
+\end{thebibliography}
+\end{document}
